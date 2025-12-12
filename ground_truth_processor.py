@@ -25,7 +25,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from py.extract_tables import OCRDocument
 from py.gstorage import GSStorage
-from py.config import PROJECT_ID, LOCATION, OCR_PROCESSOR_ID, GEMINI_API_KEY
+from py.config import PROJECT_ID, LOCATION, OCR_PROCESSOR_ID
 
 # Configuration
 GROUND_TRUTH_ROOT = r"D:\Nutriss\ground_truth"

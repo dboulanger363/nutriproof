@@ -37,7 +37,7 @@ def is_running_on_cloud():
         return any(os.getenv(var) for var in cloud_env_vars)
 
 # Set GCS folder based on environment
-GCS_FOLDER = "nutriss-dbase" if is_running_on_cloud() else "nutriss-dbase"
+GCS_FOLDER = "nutriproof-db" 
 CONFIG_PATH = "dbase/bilan_lipidique.json"
 PROJECT_ID = "main"
 LOCAL_FOLDER = "uploads"

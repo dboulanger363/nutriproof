@@ -9,7 +9,8 @@ import fitz
 from datetime import datetime
 from google.cloud import documentai_v1beta3 as documentai
 from google.protobuf.json_format import MessageToDict
-import google.generativeai as genai
+import vertexai
+from vertexai.generative_models import GenerativeModel
 from typing import List, Dict
 from py.gstorage import GSStorage
 import pandas as pd
@@ -17,16 +18,16 @@ import xlwt
 
 from py.config import (
     PROJECT_ID, LOCATION,
-    OCR_PROCESSOR_ID, GEMINI_API_KEY
+    OCR_PROCESSOR_ID
 )
-GEMINI_MODEL = 'gemini-2.0-flash'
+GEMINI_MODEL = 'gemini-2.5-flash-lite'
 
 class OCRDocument:
     
     def __init__(self,_storage_manager):
         self.client_ocr = documentai.DocumentProcessorServiceClient()
-        genai.configure(api_key=GEMINI_API_KEY)
-        self.model = genai.GenerativeModel(GEMINI_MODEL)
+        vertexai.init(project=PROJECT_ID, location="us-east1")
+        self.model = GenerativeModel(GEMINI_MODEL)
         self.storage_manager = _storage_manager
 
     def _can_convert_to_float(self, val):

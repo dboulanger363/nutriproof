@@ -33,9 +33,9 @@ Args:
     secret_id (str): The secret name in Secret Manager.
     credentials_path (str): Local path to credentials (used in local dev).
 """
-secret_id = 'nutriss-secrets'
-credentials_path = "..//nutriss-92f322006a05.json"
-project_id="nutriss"
+secret_id = 'nutriproof-secrets'
+credentials_path = "..//nuriproof-c5b89f17bf69.json"
+project_id="nutriproof-1723"
 
 # if this is running locally then GOOGLE_APPLICATION_CREDENTIALS should be defined
 if 'GOOGLE_APPLICATION_CREDENTIALS' in os.environ:
